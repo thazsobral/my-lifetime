@@ -1,47 +1,155 @@
-html {
-    height: 100%;
-    position: relative;
+:root {
+    /* Cores */
+    --color-primary: #303030;          /* Vermelho principal (Header, Placa de tempo, Borda) */
+    --color-primary-light: #777777;    /* Rosa claro (Background) */
+    --color-text-light: #dedede;       /* Texto claro (Header, Footer, Placa de tempo) */
+    --color-text-dark: #383838;        /* Texto escuro (Board) */
+    --color-dot-lived:  #ff7d7d; /* Bolinha Vivida */
+    --color-dot-remaining: #6a5252;    /* Cinza (Bolinha Restante) */
+    --color-background-graph: #f7f7f7; /* Fundo do gráfico */
+
+    /* Fontes */
+    --font-size-base: 16px;
+    --font-size-large: 20px;
+    --font-size-small: 14px;
+    --font-family-base: Arial, sans-serif; /* Adicionado um fallback de fonte */
+}
+
+* {
+    /* Remove margens e padding padrão do navegador que causam o espaço */
+    margin: 0; 
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh; /* Garante altura mínima total */
     display: flex;
     flex-direction: column;
-    background-color: #ebb9b9;
+    background-color: var(--color-primary-light);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base); /* Define o tamanho base para o uso de 'rem' */
+    /* Removido o min-height e margin, pois 'html' já define o container Flex */
+    width: 100%;
+    /* Adiciona flex-grow para garantir que o body preencha o HTML, 
+       caso necessário para alguns navegadores */
+    flex-grow: 1; 
 }
 
 header {
-    border-bottom: solid 2px red;
-    padding: 1% 1% 1% 1%;
-    background-color: #eb5959;
-    color: #dedede;
+    /* Removido min-height: 20vh; para permitir que o conteúdo dite a altura */
+    border-bottom: solid 2px var(--color-primary);
+    padding: 1rem 1rem; /* Usando 'rem' para um padding consistente */
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Usando 'rem' para espaçamento */
+}
+
+/* Estilização para os labels e inputs no header */
+header label, header input {
+    font-size: 1rem; /* Usando 'rem' */
+    padding: 0.5rem; /* Usando 'rem' para um bom toque em dispositivos móveis */
+    border-radius: 5px;
+    border: none;
+    /* Inputs em dispositivos móveis devem usar 100% da largura */
+    width: 100%; 
+    box-sizing: border-box;
 }
 
 main {
-    margin: 5% 0 5% 0;
-}
-
-main > #board {
-    margin: 0 5% 0 5%;
-    color: #383838;
+    /* Permite que o MAIN cresça e empurre o footer */
+    flex-grow: 1; 
+    /* Padding horizontal adaptável, reduzido para móveis e aumentado para PC */
+    padding: 1rem;
 }
 
 main > #time-life-board {
-    margin: 2% 0 0 0;
-    padding: 2% 1% 2% 1%;
-    border: solid 2px red;
-    background-color: #eb5959;
-    color: #dedede;
+    margin: 1rem 0; /* Usando 'rem' */
+    padding: 1rem; /* Usando 'rem' */
+    border: solid 2px var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
     text-align: center;
-    font-size: 20px;
+    font-size: 1.25rem; /* 20px em 'rem' */
+}
+
+main > #board {
+    margin: 1rem 0;
+    color: var(--color-text-dark);
+    white-space: pre-wrap;
+    padding: 0 1rem; /* Adicionado padding para o conteúdo principal */
+}
+
+/* Estilização do Gráfico de Bolinhas */
+#life-graph {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 20px;
+    padding: 10px;
+    border: 1px solid var(--color-primary); /* Usando variável */
+    background-color: var(--color-background-graph); /* Usando variável */
+    border-radius: 5px;
+}
+
+.life-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+    cursor: default;
+}
+
+.life-dot.lived {
+    background-color: var(--color-dot-lived); /* Usando variável */
+}
+
+.life-dot.remaining {
+    background-color: var(--color-dot-remaining); /* Usando variável */
+}
+
+/* Estilo para a Legenda do Gráfico */
+.graph-legend {
+    width: 100%;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 20px;
+    font-size: var(--font-size-small); /* Usando variável */
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.legend-color.lived {
+    background-color: var(--color-dot-lived); /* Usando variável */
+}
+
+.legend-color.remaining {
+    background-color: var(--color-dot-remaining); /* Usando variável */
 }
 
 footer {
-    position: absolute;
-    bottom: 0;
     width: 100%;
-    padding: 1% 0 1% 0;
-    margin: 1% 0 0.5% 0;
-    border-top: solid 2px red;
-    background-color: #eb5959;
+    padding: 1rem 0; /* Usando 'rem' */
+    /* Removido min-height: 10vh; para ser responsivo */
+    
+    margin-top: auto; 
+    
+    border-top: solid 2px var(--color-primary);
+    background-color: var(--color-primary);
     text-align: center;
-    color: #dedede;
+    color: var(--color-text-light);
 }
 
 footer > a {
@@ -49,6 +157,52 @@ footer > a {
 }
 
 footer > img, a > img {
-    min-width: 30px;
-    width: 2%;
+    /* Ajuste para usar porcentagem e evitar que os ícones fiquem muito grandes em telas pequenas */
+    width: 5%; 
+    max-width: 30px; /* Limite o tamanho para telas grandes */
+    min-width: 25px; /* Tamanho mínimo para celular */
+    vertical-align: middle;
+    margin: 0 0.5rem; /* Espaçamento entre os ícones */
+}
+
+@media (min-width: 600px) {
+    
+    /* Aumenta o padding do main e board para telas maiores */
+    main {
+        padding: 0 5%;
+    }
+
+    main > #board {
+        padding: 0;
+    }
+
+    /* Redefine os tamanhos de fonte para telas maiores */
+    main > #time-life-board {
+        font-size: var(--font-size-large); 
+    }
+    
+    /* Aumenta o tamanho das bolinhas do gráfico */
+    .life-dot {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Reduz o tamanho dos ícones do footer em PCs */
+    footer > img, a > img {
+        width: 2%;
+    }
+}
+
+/* PC e Telas Grandes (Largura > 1024px) */
+@media (min-width: 1024px) {
+
+    /* Garante que o input não se torne muito largo */
+    header input {
+        width: 400px;
+    }
+
+    /* Centraliza o input no header */
+    header label, header input {
+        align-self: flex-start;
+    }
 }
